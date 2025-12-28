@@ -13,3 +13,6 @@ desktop.ini
 
 # VSCode hidden directory
 .vscode
+
+# Ansible hidden directory
+.ansible
