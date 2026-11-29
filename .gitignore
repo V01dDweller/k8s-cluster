@@ -16,3 +16,6 @@ desktop.ini
 
 # Ansible hidden directory
 .ansible
+
+# Ansible fact fact
+fact_cache
