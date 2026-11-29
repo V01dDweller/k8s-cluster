@@ -2,7 +2,7 @@
 ---
 - name: Update grub.cfg
   ansible.builtin.shell: |
-    set -o pipefail
+    set -Eeuxo pipefail
     update-grub
   args:
     executable: /bin/bash

@@ -13,5 +13,5 @@ apt-get install -y build-essential linux-headers-$(uname -r) libxt6 libxmu6
 #umount /media
 #eject
 
-# apt -y upgrade
-# apt -y autoremove
+#apt -y upgrade
+#apt -y autoremove
