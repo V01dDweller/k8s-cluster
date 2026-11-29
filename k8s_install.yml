@@ -429,6 +429,6 @@
 
     - name: Displaying node status
       ansible.builtin.debug:
-        msg: '{{ node_status.stdout }}'
+        var: node_status.stdout
 ...
 # vim: ft=ansible:syntax=yaml.ansible:number:nowrap nospell
