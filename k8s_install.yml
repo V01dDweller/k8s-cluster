@@ -296,6 +296,7 @@
     - name: Displaying flannel install output
       ansible.builtin.debug:
         msg: '{{ flannel_install.stdout }}'
+      tags: flannel
 
     - name: Waiting for the cluster to be ready
       ansible.builtin.shell: |
