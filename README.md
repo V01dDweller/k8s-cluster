@@ -1,7 +1,6 @@
 # k8s-cluster
 
-This project was created to learn more about Kubernetes. Follow the
-instructions below to:
+This project was created to learn more about Kubernetes. Follow the instructions below to:
 
 1. Create 3x Ubuntu 26.04 (Jammy) virtual machines
 1. Install `kubeadmin` on the host
@@ -10,24 +9,15 @@ instructions below to:
 1. Install a CNI plugin (Cilium)
 1. Configure the remaining two virtual machines as worker nodes
 
-A Vagrantfile is provided to automate creating the virtual machines with
-Vagrant, and an Ansible playbook is provided to do everything else.
+A Vagrantfile is provided to automate creating the virtual machines with Vagrant, and an Ansible playbook is provided to do everything else.
 
 Based on [Kubernetes Official Documentation](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
 
 ### Issues
 
-- The `ubuntu/jammy64` box is not available for Parallels on Arm64 Macs.
-  Switch to `bento/ubuntu-26.04` and test.
+- The `ubuntu/jammy64` box is not available for Parallels on Arm64 Macs. Switch to `bento/ubuntu-26.04` and test.
 
-- 2024-06-01: There are some `CrashLoopBackOff` errors for cilium and
-  kube-proxy pods that need investigation. The issue may be network related.
-  This might have something to do with the networking in the virtual machines
-  as they are mutli-homed, and the enp0s3 interface has the same IP address
-  and MAC address on each virtual machine, likely because they were cloned
-  from the same base box. The `Vagrantfile` adds a second network interface
-  that does not have this issue, and that is the interface used by the
-  playbook, and the one configure for cluster traffic.
+- 2024-06-01: There are some `CrashLoopBackOff` errors for cilium and kube-proxy pods that need investigation. The issue may be network related.  This might have something to do with the networking in the virtual machines as they are mutli-homed, and the enp0s3 interface has the same IP address and MAC address on each virtual machine, likely because they were cloned from the same base box. The `Vagrantfile` adds a second network interface that does not have this issue, and that is the interface used by the playbook, and the one configure for cluster traffic.
 
 <details>
 <summary>Sample output:</summary>
@@ -140,10 +130,7 @@ $ vagrant up --provider=virtualbox
 
 #### Windows
 
-It's clunky, but Windows users must clone this project twice. Once in a
-PowerShell, and again in a WSL2 instance. PowerShell must be used to run
-`vagrant` commands as Vagrant will not work in WSL2. Ansible does not support
-Windows and must be run in a WSL2 instance.
+It's clunky, but Windows users must clone this project twice. Once in a PowerShell, and again in a WSL2 instance. PowerShell must be used to run `vagrant` commands as Vagrant will not work in WSL2. Ansible does not support Windows and must be run in a WSL2 instance.
 
 1. In a PowerShell, clone this project to the Desktop or the directory of your
 choice.
@@ -164,9 +151,7 @@ PS C:\Users\V01dDweller\Desktop\k8s-cluster>
 
 1. CD to the project directory
 
-1. Run the `./vagrant_update.sh` script to copy the `.vagrant` directory
-created by step 1. The `.vagrant` directory contains ssh keys for each virtual
-machine. Ansible defaults to ssh connections and will use these keys.
+1. Run the `./vagrant_update.sh` script to copy the `.vagrant` directory created by step 1. The `.vagrant` directory contains ssh keys for each virtual machine. Ansible defaults to ssh connections and will use these keys.
 
 1. Finally, run the playbook
 
