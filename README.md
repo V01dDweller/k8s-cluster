@@ -3,7 +3,7 @@
 This project was created to learn more about Kubernetes. Follow the
 instructions below to:
 
-1. Create 3x Ubuntu 22.04 (Jammy) virtual machines
+1. Create 3x Ubuntu 26.04 (Jammy) virtual machines
 1. Install `kubeadmin` on the host
 1. Install `containerd` on each node
 1. Configure one virtual machine as the master
@@ -18,7 +18,7 @@ Based on [Kubernetes Official Documentation](https://kubernetes.io/docs/setup/pr
 ### Issues
 
 - The `ubuntu/jammy64` box is not available for Parallels on Arm64 Macs.
-  Switch to `bento/ubuntu-22.04` and test.
+  Switch to `bento/ubuntu-26.04` and test.
 
 - 2024-06-01: There are some `CrashLoopBackOff` errors for cilium and
   kube-proxy pods that need investigation. The issue may be network related.
@@ -106,7 +106,7 @@ kube-system   kube-scheduler-k8s-master            1/1     Running            0 
 
 ### References
 
-* [How to Install Kubernetes Cluster on Ubuntu 22.04](https://www.linuxtechi.com/install-kubernetes-on-ubuntu-22-04/)
+* [How to Install Kubernetes Cluster on Ubuntu 26.04](https://www.linuxtechi.com/install-kubernetes-on-ubuntu-22-04/)
 * [How to Install Kubernetes on Ubuntu 20.04](https://phoenixnap.com/kb/install-kubernetes-on-ubuntu)
 
 ## Requirements
@@ -343,7 +343,7 @@ ok: [k8s-node-2]
 ok: [k8s-node-1]
 ok: [k8s-master]
 
-TASK [ipv6_disable : Disabling IPv6 in Ubuntu 22.04] *********************************************************
+TASK [ipv6_disable : Disabling IPv6 in Ubuntu 26.04] *********************************************************
 included: /home/ksimpson/Documents/projects/k8s-cluster/roles/ipv6_disable/tasks/ubuntu22.yml for k8s-master, k8s-node-1, k8s-node-2
 
 TASK [ipv6_disable : Updating /etc/default/grub] *************************************************************
