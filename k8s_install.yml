@@ -55,6 +55,13 @@
         name: America/New_York
       tags: timezone
 
+    - name: Restarting chrony
+      ansible.builtin.service:
+        name: chrony
+        state: restarted
+      tags: timezone
+      changed_when: false
+
     # Disable swap for Kubernetes
     # Thanks to Reddit post: https://www.reddit.com/r/linuxadmin/comments/flzx5r/ansible_how_to_disable_swap/
     - name: Gathering facts
