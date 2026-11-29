@@ -3,7 +3,7 @@
 - name: Install kubectl locally
   hosts: localhost
   connection: local
-  gather_facts: false
+  gather_facts: true
   become: true
   tasks:
     - name: Retrieving kubectl latest stable version
@@ -28,7 +28,7 @@
 - name: Installing Containerd, Docker and Kubernetes tools
   hosts: all
   become: true
-  gather_facts: false
+  gather_facts: true
   roles:
     - role: hosts_update
       tags:
@@ -144,7 +144,7 @@
 - name: Configure the master
   hosts: master
   become: true
-  gather_facts: false
+  gather_facts: true
   tags: master
   tasks:
     - name: Creating /etc/default/kubelet
@@ -354,7 +354,7 @@
 - name: Configure the nodes
   hosts: nodes
   become: true
-  gather_facts: false
+  gather_facts: true
   tags: nodes
   tasks:
     - name: Preparing to join nodes to cluster
