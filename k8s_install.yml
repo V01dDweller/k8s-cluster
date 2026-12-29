@@ -444,5 +444,28 @@
     - name: Displaying node status
       ansible.builtin.debug:
         var: node_status.stdout
+# Reference: https://helm.sh/docs/intro/install/
+- name: Install Helm
+  hosts: master
+  become: true
+  gather_facts: false
+  tags: helm
+  tasks:
+    - name: Downloading Helm latest version
+      ansible.builtin.get_url:
+        url: https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4
+        dest: /tmp/get_helm.sh
+        owner: root
+        group: root
+        mode: '0755'
+
+    - name: Installing Helm
+      ansible.builtin.shell: |
+        set -Eeuxo pipefail
+        /tmp/get_helm.sh
+      args:
+        executable: /bin/bash
+        creates: /usr/local/bin/helm
+
 ...
 # vim: ft=ansible:syntax=yaml.ansible:number:nowrap nospell
