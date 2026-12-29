@@ -321,6 +321,7 @@
         - '"Ready" in node_status.stdout'
       retries: 10
       delay: 3
+      changed_when: false
       tags: flannel
 
         # # Base on Cilium Quick Installation guide found
