@@ -13,4 +13,8 @@
   ansible.builtin.include_tasks: ubuntu24.yml
   when: ansible_facts['distribution'] == "Ubuntu" and
         ansible_facts['distribution_major_version'] == "24"
+- name: Disabling IPv6 in Ubuntu 26.04
+  ansible.builtin.include_tasks: ubuntu26.yml
+  when: ansible_facts['distribution'] == "Ubuntu" and
+        ansible_facts['distribution_major_version'] == "26"
 ...
