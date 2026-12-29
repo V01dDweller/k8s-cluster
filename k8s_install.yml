@@ -444,6 +444,7 @@
     - name: Displaying node status
       ansible.builtin.debug:
         var: node_status.stdout
+
 # Reference: https://helm.sh/docs/intro/install/
 - name: Install Helm
   hosts: master
