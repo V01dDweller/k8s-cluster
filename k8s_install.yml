@@ -91,10 +91,6 @@
             backup: true
           tags: swap
 
-    - name: Adding Kubernetes signing key
-      ansible.builtin.apt_key:
-        url: https://pkgs.k8s.io/core:/stable:/v1.32/deb/Release.key
-        keyring: /etc/apt/keyrings/kubernetes-apt-keyring.gpg
     - name: Installing python3-debian
       ansible.builtin.apt:
         name: python3-debian
@@ -102,6 +98,14 @@
         update-cache: true
       when: ansible_facts['distribution'] == 'Ubuntu'
 
+    - name: Adding Kubernetes signing key
+      ansible.builtin.shell: |
+        set -Eeuxo pipefail
+        curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.37/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+        sudo chmod 644 /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+      args:
+        executable: /bin/bash
+        creates: /etc/apt/keyrings/kubernetes-apt-keyring.gpg
       tags: packages
 
     - name: Adding Kubernetes repository
