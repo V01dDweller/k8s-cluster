@@ -69,10 +69,10 @@
 
     # Disable swap for Kubernetes
     # Thanks to Reddit post: https://www.reddit.com/r/linuxadmin/comments/flzx5r/ansible_how_to_disable_swap/
-    - name: Gathering facts
-      ansible.builtin.setup:
-        filter: ansible_swaptotal_mb
-      tags: swap
+    # - name: Gathering facts
+    #   ansible.builtin.setup:
+    #     filter: ansible_swaptotal_mb
+    #   tags: swap
 
     - name: Disabling swap
       #when: ansible_facts['swaptotal_mb'] > 0
