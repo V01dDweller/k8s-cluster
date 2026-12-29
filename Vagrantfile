@@ -1,6 +1,24 @@
 BOX_IMAGE="bento/ubuntu-26.04"
 NODE_COUNT=2
 
+# Workaround: Ubuntu 26.04 takes one DHCP lease in the initramfs and a different
+# one after switching to the real root, so the VM's IP changes during boot. If
+# Vagrant connects at that moment it gets EPIPE, which 2.4.9 doesn't catch while
+# waiting for boot. Report it as a connection reset so Vagrant retries (and looks
+# up the new IP) instead of crashing and destroying the VMs.
+require Vagrant.source_root.join("plugins/communicators/ssh/communicator").to_s
+
+module RetrySSHBrokenPipe
+  protected
+
+  def connect(**opts)
+    super
+  rescue Errno::EPIPE
+    raise Vagrant::Errors::SSHConnectionReset
+  end
+end
+VagrantPlugins::CommunicatorSSH::Communicator.prepend(RetrySSHBrokenPipe)
+
 Vagrant.configure("2") do |config|
   config.vm.define "control" do |subconfig|
     subconfig.vm.box = BOX_IMAGE
