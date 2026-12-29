@@ -32,6 +32,8 @@
   hosts: all
   become: true
   gather_facts: true
+  vars:
+    k8s_version: "v1.37"
   roles:
     - role: hosts_update
       tags:
@@ -161,6 +163,8 @@
   hosts: master
   become: true
   gather_facts: true
+  vars:
+    k8s_version: "v1.37"
   tags: master
   tasks:
     - name: Creating /etc/default/kubelet
@@ -372,6 +376,8 @@
   hosts: nodes
   become: true
   gather_facts: true
+  vars:
+    k8s_version: "v1.37"
   tags: nodes
   tasks:
     - name: Preparing to join nodes to cluster
