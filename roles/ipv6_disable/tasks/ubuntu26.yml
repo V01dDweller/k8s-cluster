@@ -1,0 +1,8 @@
+# file: roles/ipv6_disable/tasks/ubuntu26.yml
+---
+- name: Adding GRUB_CMDLINE_LINUX_DEFAULT
+  ansible.builtin.lineinfile:
+    path: /etc/default/grub
+    line: GRUB_CMDLINE_LINUX_DEFAULT="quiet splash ipv6.disable=1"
+  notify: Update grub and reboot
+...
