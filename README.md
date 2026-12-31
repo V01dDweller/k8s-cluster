@@ -113,8 +113,7 @@ $ vagrant up --provider=virtualbox
 
 It's clunky, but Windows users must clone this project twice. Once in a PowerShell, and again in a WSL2 instance. PowerShell must be used to run `vagrant` commands as Vagrant will not work in WSL2. Ansible does not support Windows and must be run in a WSL2 instance.
 
-1. In a PowerShell, clone this project to the Desktop or the directory of your
-choice.
+1. In a PowerShell, clone this project to the Desktop or the directory of your choice.
 
 1. CD to the project directory, e.g.:
 
