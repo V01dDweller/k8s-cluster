@@ -530,6 +530,8 @@
           spec:
             addresses:
               - 192.168.56.200-192.168.56.220
+      retries: 5
+      delay: 5
 
     - name: Creating MetaLB L2Advertisement
       kubernetes.core.k8s:
