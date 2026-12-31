@@ -36,7 +36,9 @@ ________________________________________________________________________
 * Improve idempotents (especially with disabling swap)
 * Iterate towards production readiness (e.g. add monitoring, logging, security, etc.)
 
-### Files
+________________________________________________________________________
+
+## Files
 
 ```
 ├── .gitignore
@@ -98,7 +100,7 @@ ________________________________________________________________________
 └── vagrant_update.sh        # Script to copy .vagrant dir from Windows to WSL2 instance
 ```
 
-### References
+## References
 
 * [How to Install Kubernetes Cluster on Ubuntu 26.04](https://www.linuxtechi.com/install-kubernetes-on-ubuntu-22-04/)
 * [How to Install Kubernetes on Ubuntu 20.04](https://phoenixnap.com/kb/install-kubernetes-on-ubuntu)
@@ -118,13 +120,13 @@ ________________________________________________________________________
 2. CD into the project directory
 3. Issue a `vagrant up --provider=<provider-name>` to create the virtual machines
 
-##### MacOS
+#### Windows
 
 ```sh
 $ vagrant up --provider=parallels
 ```
 
-##### Linux
+#### Linux
 
 ```sh
 $ vagrant up --provider=virtualbox
