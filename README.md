@@ -114,13 +114,37 @@ ________________________________________________________________________
 
 ## Usage
 
+### 1. Clone the project
+
 #### MacOS/Linux
 
 1. Open a terminal and clone the project
 2. CD into the project directory
-3. Issue a `vagrant up --provider=<provider-name>` to create the virtual machines
 
 #### Windows
+
+It's clunky, but Windows users must clone the project twice. Once in a PowerShell, and again in a WSL2 instance. PowerShell must be used to run `vagrant` commands since Vagrant will not work in WSL2. Ansible does not support Windows and must be run in a WSL2 instance.
+
+1. In a PowerShell, clone this project to the Desktop or the directory of your choice, e.g.:
+
+```
+PS C:\Users\V01dDweller> cd .\projects\
+PS C:\Users\V01dDweller\projects> git clone https://github.com/V01dDweller/k8s-cluster.git
+```
+
+2. In a WSL2 instance, clone the project again to the WSL **file system**, e.g.:
+
+```sh
+$ cd ~/projects
+$ git clone https://github.com/V01dDweller/k8s-cluster.git
+$ cd k8s-cluster
+```
+
+While WSL2 and Windows can access each other's file systems, Ansible will not work properly if the project is cloned to the Windows file system. Ansible must be run from a WSL2 instance and the project must be cloned to the WSL2 file system. Meanwhile, Vagrant must be run from PowerShell and the project must be cloned to the Windows file system.
+
+### 2. Create the Virtual Machines
+
+#### MacOS
 
 ```sh
 $ vagrant up --provider=parallels
@@ -132,33 +156,36 @@ $ vagrant up --provider=parallels
 $ vagrant up --provider=virtualbox
 ```
 
-4. Run the playbook, e.g. `ansible-playbook -i hosts/parallels k8s_install.yml`
-
 #### Windows
 
-It's clunky, but Windows users must clone this project twice. Once in a PowerShell, and again in a WSL2 instance. PowerShell must be used to run `vagrant` commands as Vagrant will not work in WSL2. Ansible does not support Windows and must be run in a WSL2 instance.
+**NOTE:** Use PowerShell to run vagrant commands. Vagrant will not work in WSL2.
 
-1. In a PowerShell, clone this project to the Desktop or the directory of your choice.
-
-1. CD to the project directory, e.g.:
 
 ```
 Windows PowerShell
 Copyright (C) Microsoft Corporation. All rights reserved.
-
-PS C:\Users\V01dDweller> cd .\Desktop\k8s-cluster\
-PS C:\Users\V01dDweller\Desktop\k8s-cluster>
+PS C:\Users\V01dDweller> cd .\projects\k8s-cluster\
+PS C:\Users\V01dDweller\projects\k8s-cluster> vagrant up --provider=virtualbox
 ```
 
-1. Issue the `vagrant up --provider=virtualbox` command to create three virtual machines.
+### 3. Run the Ansible playbook
 
-1. Switch to a WSL2 instance and clone the project again.
+#### MacOS/Linux
 
-1. CD to the project directory
 
-1. Review the `vagrant_update.sh` script to ensure the project path is correct
+```sh
+cd ~/projects
+ansible-playbook -i hosts/parallels k8s_install.yml`
+cd k8s-cluster
+```
 
-1. Run `./vagrant_update.sh`  to copy the `.vagrant` directory created by step 1. The `.vagrant` directory contains ssh keys for each virtual machine. Ansible defaults to ssh connections and will use these keys.
+#### Windows/WSL
+
+1. Switch to the WSL2 instance where the project was cloned, and cd to the project directory.
+
+1. Review the `vagrant_update.sh` script to ensure the project paths are correct
+
+1. Run `./vagrant_update.sh`  to copy the `.vagrant` directory created by step 1. The `.vagrant` directory contains ssh keys for each virtual machine. Ansible defaults to ssh connections and will use these keys. **Do no skip this step!**
 
 1. Finally, run the playbook
 
@@ -170,7 +197,7 @@ ansible-playbook k8s_install.yml
 <summary>Sample output: Vagrant</summary>
 
 ```
-PS C:\Users\V01dDweller\Desktop\k8s-project> vagrant up
+PS C:\Users\V01dDweller\projects\k8s-project> vagrant up
 Bringing machine 'k8s-master' up with 'virtualbox' provider...
 Bringing machine 'k8s-node-1' up with 'virtualbox' provider...
 Bringing machine 'k8s-node-2' up with 'virtualbox' provider...
@@ -211,7 +238,7 @@ Bringing machine 'k8s-node-2' up with 'virtualbox' provider...
 ==> k8s-master: Setting hostname...
 ==> k8s-master: Configuring and enabling network interfaces...
 ==> k8s-master: Mounting shared folders...
-    k8s-master: /vagrant => C:/Users/V01dDweller/Desktop/k8s-project
+    k8s-master: /vagrant => C:/Users/V01dDweller/projects/k8s-project
 ==> k8s-node-1: Importing base box 'ubuntu/jammy64'...
 ==> k8s-node-1: Matching MAC address for NAT networking...
 ==> k8s-node-1: Checking if box 'ubuntu/jammy64' version '20240319.0.0' is up to date...
@@ -248,7 +275,7 @@ Bringing machine 'k8s-node-2' up with 'virtualbox' provider...
 ==> k8s-node-1: Setting hostname...
 ==> k8s-node-1: Configuring and enabling network interfaces...
 ==> k8s-node-1: Mounting shared folders...
-    k8s-node-1: /vagrant => C:/Users/V01dDweller/Desktop/k8s-project
+    k8s-node-1: /vagrant => C:/Users/V01dDweller/projects/k8s-project
 ==> k8s-node-2: Importing base box 'ubuntu/jammy64'...
 ==> k8s-node-2: Matching MAC address for NAT networking...
 ==> k8s-node-2: Checking if box 'ubuntu/jammy64' version '20240319.0.0' is up to date...
@@ -287,7 +314,7 @@ Bringing machine 'k8s-node-2' up with 'virtualbox' provider...
 ==> k8s-node-2: Setting hostname...
 ==> k8s-node-2: Configuring and enabling network interfaces...
 ==> k8s-node-2: Mounting shared folders...
-    k8s-node-2: /vagrant => C:/Users/V01dDweller/Desktop/k8s-project
+    k8s-node-2: /vagrant => C:/Users/V01dDweller/projects/k8s-project
 ```
 
 </details>
@@ -820,4 +847,4 @@ k8s-node-2                 : ok=33   changed=23   unreachable=0    failed=0    s
 
 </details>
 
-[modeline]: # ( vim: set number textwidth=78 colorcolumn=80 foldcolumn=2  nowrap: )
+[modeline]: # ( vim: set number colorcolumn=80 foldcolumn=2  nowrap: )
