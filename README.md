@@ -117,7 +117,7 @@ It's clunky, but Windows users must clone this project twice. Once in a PowerShe
 
 1. CD to the project directory, e.g.:
 
-```txt
+```
 Windows PowerShell
 Copyright (C) Microsoft Corporation. All rights reserved.
 
@@ -142,7 +142,7 @@ ansible-playbook k8s_install.yml
 <details>
 <summary>Sample output: Vagrant</summary>
 
-```txt
+```
 PS C:\Users\V01dDweller\Desktop\k8s-project> vagrant up
 Bringing machine 'k8s-master' up with 'virtualbox' provider...
 Bringing machine 'k8s-node-1' up with 'virtualbox' provider...
@@ -268,7 +268,7 @@ Bringing machine 'k8s-node-2' up with 'virtualbox' provider...
 <details>
 <summary>Sample output: Ansible</summary>
 
-```txt
+```
 bash-5.1$ ansible-playbook k8s_install.yml
 
 PLAY [Install kubectl locally] *******************************************************************************
