@@ -33,7 +33,7 @@ ________________________________________________________________________
 * Move hard-coded versions to `group_vars/all.yml`
 * Move SSL certificates to `group_vars/all.yml`
 * Replace the hard-coded `example.com` domain with a variable in `group_vars/all.yml`
-* Improve idempotents (especially with disabling swap)
+* Improve idempotence (especially with disabling swap)
 * Iterate towards production readiness (e.g. add monitoring, logging, security, etc.)
 
 ________________________________________________________________________
