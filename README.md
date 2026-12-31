@@ -273,369 +273,524 @@ Bringing machine 'k8s-node-2' up with 'virtualbox' provider...
 ```
 bash-5.1$ ansible-playbook k8s_install.yml
 
-PLAY [Install kubectl locally] *******************************************************************************
+PLAY [Install kubectl locally] *************************************************************************
 
-TASK [Retrieving kubectl latest stable version] **************************************************************
-ok: [localhost]
+PLAY [Trust example.com TLS certificate] ***************************************************************
 
-TASK [Displaying kubectl latest stable version] **************************************************************
-ok: [localhost] =>
-  msg: Lastest kubectl version is v1.30.1
-
-TASK [Downloading /usr/local/bin/kubectl v1.30.1] ************************************************************
-ok: [localhost]
-
-PLAY [Installing Containerd, Docker and Kubernetes tools] ****************************************************
-
-TASK [hosts_update : Checking hostname] **********************************************************************
+TASK [Installing ca-certificates package] **************************************************************
+ok: [k8s-node-1]
 ok: [k8s-node-2]
 ok: [k8s-master]
-ok: [k8s-node-1]
 
-TASK [hosts_update : Displaying my_hosname] ******************************************************************
+TASK [Copying example.com.crt to /usr/local/share/ca-certificates/] ************************************
+changed: [k8s-node-1]
+changed: [k8s-node-2]
+changed: [k8s-master]
+
+RUNNING HANDLER [Update CA certificates] ***************************************************************
+changed: [k8s-master]
+changed: [k8s-node-1]
+changed: [k8s-node-2]
+
+PLAY [Installing Containerd, Docker and Kubernetes tools] **********************************************
+
+TASK [hosts_update : Checking hostname] ****************************************************************
+ok: [k8s-master]
+ok: [k8s-node-1]
+ok: [k8s-node-2]
+
+TASK [hosts_update : Displaying my_hosname] ************************************************************
 ok: [k8s-master] =>
-  my_hostname.stdout: k8s-master
+    my_hostname.stdout: k8s-master
 ok: [k8s-node-1] =>
-  my_hostname.stdout: k8s-node-1
+    my_hostname.stdout: k8s-node-1
 ok: [k8s-node-2] =>
-  my_hostname.stdout: k8s-node-2
+    my_hostname.stdout: k8s-node-2
 
-TASK [hosts_update : Update /etc/hosts] **********************************************************************
-changed: [k8s-node-2]
-changed: [k8s-master]
-changed: [k8s-node-1]
-
-TASK [ipv6_disable : Gathering facts] ************************************************************************
-ok: [k8s-node-2]
-ok: [k8s-node-1]
-ok: [k8s-master]
-
-TASK [ipv6_disable : Disabling IPv6 in Ubuntu 26.04] *********************************************************
-included: /home/ksimpson/Documents/projects/k8s-cluster/roles/ipv6_disable/tasks/ubuntu22.yml for k8s-master, k8s-node-1, k8s-node-2
-
-TASK [ipv6_disable : Updating /etc/default/grub] *************************************************************
-changed: [k8s-master]
-changed: [k8s-node-1]
-changed: [k8s-node-2]
-
-TASK [ipv6_disable : Removing ip6 lines from /etc/hosts] *****************************************************
-ok: [k8s-master] => (item=ip6)
-ok: [k8s-node-1] => (item=ip6)
-ok: [k8s-node-2] => (item=ip6)
-ok: [k8s-node-1] => (item=IPv6)
-ok: [k8s-master] => (item=IPv6)
-ok: [k8s-node-2] => (item=IPv6)
-
-TASK [ipv6_disable : Flushing handlers for immediate reboot] *************************************************
-
-TASK [ipv6_disable : Flushing handlers for immediate reboot] *************************************************
-
-TASK [ipv6_disable : Flushing handlers for immediate reboot] *************************************************
-
-RUNNING HANDLER [ipv6_disable : Update grub.cfg] *************************************************************
-changed: [k8s-master]
-changed: [k8s-node-2]
-changed: [k8s-node-1]
-
-RUNNING HANDLER [ipv6_disable : IPv6 Reboot] *****************************************************************
-changed: [k8s-master]
-changed: [k8s-node-2]
-changed: [k8s-node-1]
-
-TASK [containerd_install : Gathering facts] ******************************************************************
-ok: [k8s-node-1]
-ok: [k8s-node-2]
-ok: [k8s-master]
-
-TASK [containerd_install : Installing dependencies] **********************************************************
-ok: [k8s-master]
-ok: [k8s-node-1]
-ok: [k8s-node-2]
-
-TASK [containerd_install : Installing containerd] ************************************************************
-changed: [k8s-master]
-changed: [k8s-node-1]
-changed: [k8s-node-2]
-
-TASK [containerd_install : Creating /etc/modules-load.d/containerd.conf] *************************************
-changed: [k8s-master]
-changed: [k8s-node-1]
-changed: [k8s-node-2]
-
-TASK [containerd_install : Creating  /etc/containerd] ********************************************************
-changed: [k8s-master]
-changed: [k8s-node-1]
-changed: [k8s-node-2]
-
-TASK [containerd_install : Updating /etc/containerd/config.toml] *********************************************
+TASK [hosts_update : Update /etc/hosts] ****************************************************************
 changed: [k8s-node-1]
 changed: [k8s-node-2]
 changed: [k8s-master]
 
-TASK [containerd_install : Enabling and restarting containerd] ***********************************************
+TASK [ipv6_disable : Disabling IPv6 in Ubuntu 22.04] ***************************************************
+skipping: [k8s-master]
+skipping: [k8s-node-1]
+skipping: [k8s-node-2]
+
+TASK [ipv6_disable : Disabling IPv6 in Ubuntu 24.04] ***************************************************
+skipping: [k8s-master]
+skipping: [k8s-node-1]
+skipping: [k8s-node-2]
+
+TASK [ipv6_disable : Disabling IPv6 in Ubuntu 26.04] ***************************************************
+included: /Users/karlsimpson/projects/k8s-cluster/roles/ipv6_disable/tasks/ubuntu26.yml for k8s-master, k8s-node-1, k8s-node-2
+
+TASK [ipv6_disable : Adding GRUB_CMDLINE_LINUX_DEFAULT] ************************************************
+changed: [k8s-master]
+changed: [k8s-node-1]
+changed: [k8s-node-2]
+
+TASK [containerd_install : Installing dependencies] ****************************************************
+changed: [k8s-node-1]
+changed: [k8s-node-2]
+changed: [k8s-master]
+
+TASK [containerd_install : Installing containerd] ******************************************************
+changed: [k8s-node-1]
+changed: [k8s-master]
+changed: [k8s-node-2]
+
+TASK [containerd_install : Creating /etc/modules-load.d/containerd.conf] *******************************
+changed: [k8s-master]
+changed: [k8s-node-1]
+changed: [k8s-node-2]
+
+TASK [containerd_install : Creating  /etc/containerd] **************************************************
+changed: [k8s-node-1]
+changed: [k8s-master]
+changed: [k8s-node-2]
+
+TASK [containerd_install : Updating /etc/containerd/config.toml] ***************************************
+changed: [k8s-master]
+changed: [k8s-node-2]
+changed: [k8s-node-1]
+
+TASK [containerd_install : Enabling and restarting containerd] *****************************************
 ok: [k8s-node-2]
 ok: [k8s-master]
 ok: [k8s-node-1]
 
-TASK [containerd_install : Flushing handlers now to restart containerd] **************************************
+TASK [containerd_install : Flushing handlers now to restart containerd] ********************************
 
-TASK [containerd_install : Flushing handlers now to restart containerd] **************************************
+TASK [containerd_install : Flushing handlers now to restart containerd] ********************************
 
-TASK [containerd_install : Flushing handlers now to restart containerd] **************************************
+TASK [containerd_install : Flushing handlers now to restart containerd] ********************************
 
-RUNNING HANDLER [containerd_install : Restart containerd] ****************************************************
+RUNNING HANDLER [ipv6_disable : Update grub.cfg] *******************************************************
 changed: [k8s-node-2]
+changed: [k8s-node-1]
 changed: [k8s-master]
+
+RUNNING HANDLER [ipv6_disable : IPv6 Reboot] ***********************************************************
+changed: [k8s-master]
+changed: [k8s-node-2]
 changed: [k8s-node-1]
 
-RUNNING HANDLER [Issue modprobe overlay] *********************************************************************
+RUNNING HANDLER [containerd_install : Restart containerd] **********************************************
+changed: [k8s-node-1]
+changed: [k8s-node-2]
+changed: [k8s-master]
+
+RUNNING HANDLER [Issue modprobe overlay] ***************************************************************
 ok: [k8s-master]
 ok: [k8s-node-1]
 ok: [k8s-node-2]
 
-TASK [Setting time zone Americas/New_York] *******************************************************************
+TASK [Setting time zone Americas/New_York] *************************************************************
+changed: [k8s-node-1]
 changed: [k8s-node-2]
 changed: [k8s-master]
-changed: [k8s-node-1]
 
-TASK [Adding Kubernetes signing key] *************************************************************************
-changed: [k8s-master]
-changed: [k8s-node-2]
-changed: [k8s-node-1]
-
-TASK [Adding Kubernetes repository] **************************************************************************
-changed: [k8s-node-2]
-changed: [k8s-master]
-changed: [k8s-node-1]
-
-TASK [Setting kubernetes_packages fact] **********************************************************************
+TASK [Restarting chrony] *******************************************************************************
 ok: [k8s-master]
 ok: [k8s-node-1]
 ok: [k8s-node-2]
 
-TASK [Installing kubeadm kubelet and kubectl] ****************************************************************
+TASK [Disable swap for current session] ****************************************************************
+changed: [k8s-master]
+changed: [k8s-node-1]
+changed: [k8s-node-2]
+
+TASK [Disable swap permanently, persist reboots] *******************************************************
+changed: [k8s-node-1]
+changed: [k8s-master]
+changed: [k8s-node-2]
+
+TASK [Installing python3-debian] ***********************************************************************
+changed: [k8s-node-1]
+changed: [k8s-node-2]
+changed: [k8s-master]
+
+TASK [Adding Kubernetes signing key] *******************************************************************
 changed: [k8s-node-2]
 changed: [k8s-master]
 changed: [k8s-node-1]
 
-TASK [Issuing apt-mark hold on kubeadm kubelet and kubectl] **************************************************
-changed: [k8s-master] => (item=Holding kubelet package)
+TASK [Adding Kubernetes repository] ********************************************************************
+changed: [k8s-master]
+changed: [k8s-node-2]
+changed: [k8s-node-1]
+
+TASK [Setting kubernetes_packages fact] ****************************************************************
+ok: [k8s-master]
+ok: [k8s-node-1]
+ok: [k8s-node-2]
+
+TASK [Installing kubeadm kubelet and kubectl] **********************************************************
+changed: [k8s-master]
+changed: [k8s-node-1]
+changed: [k8s-node-2]
+
+TASK [Issuing apt-mark hold on kubeadm kubelet and kubectl] ********************************************
 changed: [k8s-node-2] => (item=Holding kubelet package)
 changed: [k8s-node-1] => (item=Holding kubelet package)
-changed: [k8s-node-2] => (item=Holding kubeadm package)
+changed: [k8s-master] => (item=Holding kubelet package)
 changed: [k8s-master] => (item=Holding kubeadm package)
+changed: [k8s-node-2] => (item=Holding kubeadm package)
 changed: [k8s-node-1] => (item=Holding kubeadm package)
-changed: [k8s-node-2] => (item=Holding kubectl package)
 changed: [k8s-master] => (item=Holding kubectl package)
 changed: [k8s-node-1] => (item=Holding kubectl package)
+changed: [k8s-node-2] => (item=Holding kubectl package)
 
-TASK [Creating /etc/sysctl.d/kubernetes.conf] ****************************************************************
+TASK [Creating /etc/sysctl.d/kubernetes.conf] **********************************************************
 changed: [k8s-master]
 changed: [k8s-node-2]
 changed: [k8s-node-1]
 
-RUNNING HANDLER [Reload sysctl] ******************************************************************************
-ok: [k8s-node-2]
-ok: [k8s-master]
+RUNNING HANDLER [Reload sysctl] ************************************************************************
 ok: [k8s-node-1]
+ok: [k8s-master]
+ok: [k8s-node-2]
 
-PLAY [Configure the master] **********************************************************************************
+PLAY [Configure the master] ****************************************************************************
 
-TASK [Creating /etc/default/kubelet] *************************************************************************
+TASK [Installing Python Kubernetes client] *************************************************************
 changed: [k8s-master]
 
-TASK [Flushing handlers now to create /etc/systemd/system/kubelet.service.d/10-kubeadm.conf] *****************
-
-RUNNING HANDLER [Restart kubelet] ****************************************************************************
+TASK [Creating /etc/default/kubelet] *******************************************************************
 changed: [k8s-master]
 
-TASK [Saving the master hostname from the inventory] *********************************************************
+TASK [Flushing handlers now to create /etc/systemd/system/kubelet.service.d/10-kubeadm.conf] ***********
+
+RUNNING HANDLER [Restart kubelet] **********************************************************************
+changed: [k8s-master]
+
+TASK [Saving the master hostname from the inventory] ***************************************************
 ok: [k8s-master]
 
-TASK [Who's da master?] **************************************************************************************
+TASK [Who's da master?] ********************************************************************************
 ok: [k8s-master] =>
-  msg: The master is 192.168.56.10
+    msg: The master is 192.168.56.10
 
-TASK [Initializing the cluster via kubeadmin (this may take some time)] **************************************
+TASK [Initializing the cluster via kubeadmin (this may take some time)] ********************************
 changed: [k8s-master]
 
-TASK [Displaying kubeadm init output] ************************************************************************
+TASK [Displaying kubeadm init output] ******************************************************************
 ok: [k8s-master] =>
-  msg: |-
-    [init] Using Kubernetes version: v1.30.1
-    [preflight] Running pre-flight checks
-    [preflight] Pulling images required for setting up a Kubernetes cluster
-    [preflight] This might take a minute or two, depending on the speed of your internet connection
-    [preflight] You can also perform this action in beforehand using 'kubeadm config images pull'
-    [certs] Using certificateDir folder "/etc/kubernetes/pki"
-    [certs] Generating "ca" certificate and key
-    [certs] Generating "apiserver" certificate and key
-    [certs] apiserver serving cert is signed for DNS names [k8s-master kubernetes kubernetes.default kubernetes.default.svc kubernetes.default.svc.cluster.local] and IPs [10.96.0.1 192.168.56.10]
-    [certs] Generating "apiserver-kubelet-client" certificate and key
-    [certs] Generating "front-proxy-ca" certificate and key
-    [certs] Generating "front-proxy-client" certificate and key
-    [certs] Generating "etcd/ca" certificate and key
-    [certs] Generating "etcd/server" certificate and key
-    [certs] etcd/server serving cert is signed for DNS names [k8s-master localhost] and IPs [192.168.56.10 127.0.0.1 ::1]
-    [certs] Generating "etcd/peer" certificate and key
-    [certs] etcd/peer serving cert is signed for DNS names [k8s-master localhost] and IPs [192.168.56.10 127.0.0.1 ::1]
-    [certs] Generating "etcd/healthcheck-client" certificate and key
-    [certs] Generating "apiserver-etcd-client" certificate and key
-    [certs] Generating "sa" key and public key
-    [kubeconfig] Using kubeconfig folder "/etc/kubernetes"
-    [kubeconfig] Writing "admin.conf" kubeconfig file
-    [kubeconfig] Writing "super-admin.conf" kubeconfig file
-    [kubeconfig] Writing "kubelet.conf" kubeconfig file
-    [kubeconfig] Writing "controller-manager.conf" kubeconfig file
-    [kubeconfig] Writing "scheduler.conf" kubeconfig file
-    [etcd] Creating static Pod manifest for local etcd in "/etc/kubernetes/manifests"
-    [control-plane] Using manifest folder "/etc/kubernetes/manifests"
-    [control-plane] Creating static Pod manifest for "kube-apiserver"
-    [control-plane] Creating static Pod manifest for "kube-controller-manager"
-    [control-plane] Creating static Pod manifest for "kube-scheduler"
-    [kubelet-start] Writing kubelet environment file with flags to file "/var/lib/kubelet/kubeadm-flags.env"
-    [kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
-    [kubelet-start] Starting the kubelet
-    [wait-control-plane] Waiting for the kubelet to boot up the control plane as static Pods from directory "/etc/kubernetes/manifests"
-    [kubelet-check] Waiting for a healthy kubelet. This can take up to 4m0s
-    [kubelet-check] The kubelet is healthy after 1.502513892s
-    [api-check] Waiting for a healthy API server. This can take up to 4m0s
-    [api-check] The API server is healthy after 18.502948286s
-    [upload-config] Storing the configuration used in ConfigMap "kubeadm-config" in the "kube-system" Namespace
-    [kubelet] Creating a ConfigMap "kubelet-config" in namespace kube-system with the configuration for the kubelets in the cluster
-    [upload-certs] Skipping phase. Please see --upload-certs
-    [mark-control-plane] Marking the node k8s-master as control-plane by adding the labels: [node-role.kubernetes.io/control-plane node.kubernetes.io/exclude-from-external-load-balancers]
-    [mark-control-plane] Marking the node k8s-master as control-plane by adding the taints [node-role.kubernetes.io/control-plane:NoSchedule]
-    [bootstrap-token] Using token: eqzxpx.gkcl0r9glcqwedfs
-    [bootstrap-token] Configuring bootstrap tokens, cluster-info ConfigMap, RBAC Roles
-    [bootstrap-token] Configured RBAC rules to allow Node Bootstrap tokens to get nodes
-    [bootstrap-token] Configured RBAC rules to allow Node Bootstrap tokens to post CSRs in order for nodes to get long term certificate credentials
-    [bootstrap-token] Configured RBAC rules to allow the csrapprover controller automatically approve CSRs from a Node Bootstrap Token
-    [bootstrap-token] Configured RBAC rules to allow certificate rotation for all node client certificates in the cluster
-    [bootstrap-token] Creating the "cluster-info" ConfigMap in the "kube-public" namespace
-    [kubelet-finalize] Updating "/etc/kubernetes/kubelet.conf" to point to a rotatable kubelet client certificate and key
-    [addons] Applied essential addon: CoreDNS
-    [addons] Applied essential addon: kube-proxy
+    msg: |-
+        [init] Using Kubernetes version: v1.37.4
+        [preflight] Running pre-flight checks
+        [preflight] Pulling images required for setting up a Kubernetes cluster
+        [preflight] This might take a minute or two, depending on the speed of your internet connection
+        [preflight] You can also perform this action beforehand using 'kubeadm config images pull'
+        [certs] Using certificateDir folder "/etc/kubernetes/pki"
+        [certs] Generating "ca" certificate and key
+        [certs] Generating "apiserver" certificate and key
+        [certs] apiserver serving cert is signed for DNS names [k8s-master kubernetes kubernetes.default kubernetes.default.svc kubernetes.default.svc.cluster.local] and IPs [10.96.0.1 192.168.56.10]
+        [certs] Generating "apiserver-kubelet-client" certificate and key
+        [certs] Generating "front-proxy-ca" certificate and key
+        [certs] Generating "front-proxy-client" certificate and key
+        [certs] Generating "etcd/ca" certificate and key
+        [certs] Generating "etcd/server" certificate and key
+        [certs] etcd/server serving cert is signed for DNS names [k8s-master localhost] and IPs [192.168.56.10 127.0.0.1 ::1]
+        [certs] Generating "etcd/peer" certificate and key
+        [certs] etcd/peer serving cert is signed for DNS names [k8s-master localhost] and IPs [192.168.56.10 127.0.0.1 ::1]
+        [certs] Generating "etcd/healthcheck-client" certificate and key
+        [certs] Generating "apiserver-etcd-client" certificate and key
+        [certs] Generating "sa" key and public key
+        [kubeconfig] Using kubeconfig folder "/etc/kubernetes"
+        [kubeconfig] Writing "admin.conf" kubeconfig file
+        [kubeconfig] Writing "super-admin.conf" kubeconfig file
+        [kubeconfig] Writing "kubelet.conf" kubeconfig file
+        [kubeconfig] Writing "controller-manager.conf" kubeconfig file
+        [kubeconfig] Writing "scheduler.conf" kubeconfig file
+        [etcd] Creating static Pod manifest for local etcd in "/etc/kubernetes/manifests"
+        [control-plane] Using manifest folder "/etc/kubernetes/manifests"
+        [control-plane] Creating static Pod manifest for "kube-apiserver"
+        [control-plane] Creating static Pod manifest for "kube-controller-manager"
+        [control-plane] Creating static Pod manifest for "kube-scheduler"
+        [kubelet-start] Writing kubelet environment file with flags to file "/var/lib/kubelet/kubeadm-flags.env"
+        [kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/instance-config.yaml"
+        [patches] Applied patch of type "application/strategic-merge-patch+json" to target "kubeletconfiguration"
+        [kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
+        [kubelet-start] Starting the kubelet
+        [wait-control-plane] Waiting for the kubelet to boot up the control plane as static Pods from directory "/etc/kubernetes/manifests"
+        [kubelet-check] Waiting for a healthy kubelet at http://127.0.0.1:10248/healthz. This can take up to 4m0s
+        [kubelet-check] The kubelet is healthy after 264.128µs
+        [control-plane-check] Waiting for healthy control plane components. This can take up to 4m0s
+        [control-plane-check] Checking kube-apiserver at https://192.168.56.10:6443/livez
+        [control-plane-check] Checking kube-controller-manager at https://127.0.0.1:10257/healthz
+        [control-plane-check] Checking kube-scheduler at https://127.0.0.1:10259/livez
+        [control-plane-check] kube-scheduler is healthy after 2.0521ms
+        [control-plane-check] kube-controller-manager is healthy after 4.53123ms
+        [control-plane-check] kube-apiserver is healthy after 1.502342424s
+        [upload-config] Storing the configuration used in ConfigMap "kubeadm-config" in the "kube-system" Namespace
+        [kubelet] Creating a ConfigMap "kubelet-config" in namespace kube-system with the configuration for the kubelets in the cluster
+        [upload-certs] Skipping phase. Please see --upload-certs
+        [mark-control-plane] Marking the node k8s-master as control-plane by adding the labels: [node-role.kubernetes.io/control-plane node.kubernetes.io/exclude-from-external-load-balancers]
+        [mark-control-plane] Marking the node k8s-master as control-plane by adding the taints [node-role.kubernetes.io/control-plane:NoSchedule]
+        [bootstrap-token] Using token: 3lavm8.x4e0pfrft6kksvjt
+        [bootstrap-token] Configuring bootstrap tokens, cluster-info ConfigMap, RBAC Roles
+        [bootstrap-token] Configured RBAC rules to allow Node Bootstrap tokens to get nodes
+        [bootstrap-token] Configured RBAC rules to allow Node Bootstrap tokens to post CSRs in order for nodes to get long term certificate credentials
+        [bootstrap-token] Configured RBAC rules to allow the csrapprover controller automatically approve CSRs from a Node Bootstrap Token
+        [bootstrap-token] Configured RBAC rules to allow certificate rotation for all node client certificates in the cluster
+        [bootstrap-token] Configured RBAC rules to allow the API server kubelet client certificate to access the kubelet API
+        [bootstrap-token] Creating the "cluster-info" ConfigMap in the "kube-public" namespace
+        [kubelet-finalize] Updating "/etc/kubernetes/kubelet.conf" to point to a rotatable kubelet client certificate and key
+        [addons] Applied essential addon: CoreDNS
+        [addons] Applied essential addon: kube-proxy
 
-    Your Kubernetes control-plane has initialized successfully!
+        Your Kubernetes control-plane has initialized successfully!
 
-    To start using your cluster, you need to run the following as a regular user:
+        To start using your cluster, you need to run the following as a regular user:
 
-      mkdir -p $HOME/.kube
-      sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
-      sudo chown $(id -u):$(id -g) $HOME/.kube/config
+          mkdir -p $HOME/.kube
+          sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+          sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
-    Alternatively, if you are the root user, you can run:
+        Alternatively, if you are the root user, you can run:
 
-      export KUBECONFIG=/etc/kubernetes/admin.conf
+          export KUBECONFIG=/etc/kubernetes/admin.conf
 
-    You should now deploy a pod network to the cluster.
-    Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
-      https://kubernetes.io/docs/concepts/cluster-administration/addons/
+        You should now deploy a pod network to the cluster.
+        Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
+          https://kubernetes.io/docs/concepts/cluster-administration/addons/
 
-    You can now join any number of control-plane nodes by copying certificate authorities
-    and service account keys on each node and then running the following as root:
+        You can now join any number of control-plane nodes by copying certificate authorities
+        and service account keys on each node and then running the following as root:
 
-      kubeadm join 192.168.56.10:6443 --token eqzxpx.gkcl0r9glcqwedfs \
-            --discovery-token-ca-cert-hash sha256:ab9a0cca95f00c410046ae7468b1839d4e18ce5c5616a946b2af09eab0495b3e \
-            --control-plane
+          kubeadm join 192.168.56.10:6443 --token 3lavm8.x4e0pfrft6kksvjt \
+                --discovery-token-ca-cert-hash sha256:641611323db484c30e9088b5cdfd80dcadad24657ae2402078588f586d90690b \
+                --control-plane
 
-    Then you can join any number of worker nodes by running the following on each as root:
+        Then you can join any number of worker nodes by running the following on each as root:
 
-    kubeadm join 192.168.56.10:6443 --token eqzxpx.gkcl0r9glcqwedfs \
-            --discovery-token-ca-cert-hash sha256:ab9a0cca95f00c410046ae7468b1839d4e18ce5c5616a946b2af09eab0495b3e
+        kubeadm join 192.168.56.10:6443 --token 3lavm8.x4e0pfrft6kksvjt \
+                --discovery-token-ca-cert-hash sha256:641611323db484c30e9088b5cdfd80dcadad24657ae2402078588f586d90690b
 
-TASK [Creating $HOME/.kube] **********************************************************************************
+TASK [Creating $HOME/.kube] ****************************************************************************
 changed: [k8s-master]
 
-TASK [Creating $HOME/.kube admin.conf] ***********************************************************************
+TASK [Creating $HOME/.kube admin.conf] *****************************************************************
 changed: [k8s-master]
 
-TASK [Installing the Cilium CLI] *****************************************************************************
+TASK [Enabling bridging and iptables for flannel] ******************************************************
 changed: [k8s-master]
 
-TASK [Displaying cilium cli install output] ******************************************************************
+TASK [Downloading flannel manifest] ********************************************************************
+changed: [k8s-master]
+
+TASK [Updating kube-flannel.yml with "--iface=eth1"] ***************************************************
+changed: [k8s-master]
+
+TASK [Installing Flannel] ******************************************************************************
+changed: [k8s-master]
+
+TASK [Displaying flannel install output] ***************************************************************
 ok: [k8s-master] =>
-  msg: |-
-    cilium-linux-amd64.tar.gz: OK
-    cilium
+    msg: |-
+        namespace/kube-flannel created
+        serviceaccount/flannel created
+        clusterrole.rbac.authorization.k8s.io/flannel created
+        clusterrolebinding.rbac.authorization.k8s.io/flannel created
+        configmap/kube-flannel-cfg created
+        daemonset.apps/kube-flannel-ds created
 
-TASK [Installing Cilium] *************************************************************************************
-changed: [k8s-master]
-
-TASK [Getting cluster status] ********************************************************************************
+TASK [Waiting for the cluster to be ready] *************************************************************
 ok: [k8s-master]
 
-TASK [Displaying cluster info] *******************************************************************************
+TASK [Getting cluster status] **************************************************************************
+ok: [k8s-master]
+
+TASK [Displaying cluster info] *************************************************************************
 ok: [k8s-master] =>
-  msg: |-
-    [0;32mKubernetes control plane[0m is running at [0;33mhttps://192.168.56.10:6443[0m
-    [0;32mCoreDNS[0m is running at [0;33mhttps://192.168.56.10:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy[0m
+    msg: |-
+        Kubernetes control plane is running at https://192.168.56.10:6443
+        CoreDNS is running at https://192.168.56.10:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
 
-    To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
-    NAME         STATUS     ROLES           AGE   VERSION
-    k8s-master   NotReady   control-plane   12s   v1.30.1
+        To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+        NAME         STATUS     ROLES           AGE   VERSION
+        k8s-master   NotReady   control-plane   5s    v1.37.4
 
-PLAY [Configure the nodes] ***********************************************************************************
+PLAY [Configure the nodes] *****************************************************************************
 
-TASK [Retrieving master name and ip from inventory] **********************************************************
+TASK [Retrieving master name and ip from inventory] ****************************************************
 ok: [k8s-node-1 -> localhost]
 
-TASK [Retrieving the join command] ***************************************************************************
+TASK [Retrieving the join command] *********************************************************************
 ok: [k8s-node-1 -> k8s-master(192.168.56.10)]
 
-TASK [Saving the tokens] *************************************************************************************
+TASK [Saving the tokens] *******************************************************************************
 ok: [k8s-node-1]
 
-TASK [Disabling apparmor service] ****************************************************************************
+TASK [Disabling apparmor service] **********************************************************************
 changed: [k8s-node-2]
 changed: [k8s-node-1]
 
-TASK [Joining nodes to cluster] ******************************************************************************
+TASK [Joining nodes to cluster] ************************************************************************
 changed: [k8s-node-2]
 changed: [k8s-node-1]
 
-TASK [Displaying node status] ********************************************************************************
+TASK [Displaying node status] **************************************************************************
 ok: [k8s-node-1] =>
-  msg: |-
-    [preflight] Running pre-flight checks
-    [preflight] Reading configuration from the cluster...
-    [preflight] FYI: You can look at this config file with 'kubectl -n kube-system get cm kubeadm-config -o yaml'
-    [kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
-    [kubelet-start] Writing kubelet environment file with flags to file "/var/lib/kubelet/kubeadm-flags.env"
-    [kubelet-start] Starting the kubelet
-    [kubelet-check] Waiting for a healthy kubelet. This can take up to 4m0s
-    [kubelet-check] The kubelet is healthy after 1.503584949s
-    [kubelet-start] Waiting for the kubelet to perform the TLS Bootstrap
+    node_status.stdout: |-
+        [preflight] Running pre-flight checks
+        [preflight] Reading configuration from the "kubeadm-config" ConfigMap in namespace "kube-system"...
+        [preflight] Use 'kubeadm init phase upload-config kubeadm --config your-config-file' to re-upload it.
+        [kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/instance-config.yaml"
+        [patches] Applied patch of type "application/strategic-merge-patch+json" to target "kubeletconfiguration"
+        [kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
+        [kubelet-start] Writing kubelet environment file with flags to file "/var/lib/kubelet/kubeadm-flags.env"
+        [kubelet-start] Starting the kubelet
+        [kubelet-check] Waiting for a healthy kubelet at http://127.0.0.1:10248/healthz. This can take up to 4m0s
+        [kubelet-check] The kubelet is healthy after 501.236833ms
+        [kubelet-start] Waiting for the kubelet to perform the TLS Bootstrap
 
-    This node has joined the cluster:
-    * Certificate signing request was sent to apiserver and a response was received.
-    * The Kubelet was informed of the new secure connection details.
+        This node has joined the cluster:
+        * Certificate signing request was sent to apiserver and a response was received.
+        * The Kubelet was informed of the new secure connection details.
 
-    Run 'kubectl get nodes' on the control-plane to see this node join the cluster.
+        Run 'kubectl get nodes' on the control-plane to see this node join the cluster.
 ok: [k8s-node-2] =>
-  msg: |-
-    [preflight] Running pre-flight checks
-    [preflight] Reading configuration from the cluster...
-    [preflight] FYI: You can look at this config file with 'kubectl -n kube-system get cm kubeadm-config -o yaml'
-    [kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
-    [kubelet-start] Writing kubelet environment file with flags to file "/var/lib/kubelet/kubeadm-flags.env"
-    [kubelet-start] Starting the kubelet
-    [kubelet-check] Waiting for a healthy kubelet. This can take up to 4m0s
-    [kubelet-check] The kubelet is healthy after 1.003133346s
-    [kubelet-start] Waiting for the kubelet to perform the TLS Bootstrap
+    node_status.stdout: |-
+        [preflight] Running pre-flight checks
+        [preflight] Reading configuration from the "kubeadm-config" ConfigMap in namespace "kube-system"...
+        [preflight] Use 'kubeadm init phase upload-config kubeadm --config your-config-file' to re-upload it.
+        [kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/instance-config.yaml"
+        [patches] Applied patch of type "application/strategic-merge-patch+json" to target "kubeletconfiguration"
+        [kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
+        [kubelet-start] Writing kubelet environment file with flags to file "/var/lib/kubelet/kubeadm-flags.env"
+        [kubelet-start] Starting the kubelet
+        [kubelet-check] Waiting for a healthy kubelet at http://127.0.0.1:10248/healthz. This can take up to 4m0s
+        [kubelet-check] The kubelet is healthy after 501.565917ms
+        [kubelet-start] Waiting for the kubelet to perform the TLS Bootstrap
 
-    This node has joined the cluster:
-    * Certificate signing request was sent to apiserver and a response was received.
-    * The Kubelet was informed of the new secure connection details.
+        This node has joined the cluster:
+        * Certificate signing request was sent to apiserver and a response was received.
+        * The Kubelet was informed of the new secure connection details.
 
-    Run 'kubectl get nodes' on the control-plane to see this node join the cluster.
+        Run 'kubectl get nodes' on the control-plane to see this node join the cluster.
 
-PLAY RECAP ***************************************************************************************************
-k8s-master                 : ok=39   changed=22   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
-k8s-node-1                 : ok=32   changed=17   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
-k8s-node-2                 : ok=29   changed=17   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
-localhost                  : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+PLAY [Install Helm] ************************************************************************************
+
+TASK [Downloading Helm latest version] *****************************************************************
+changed: [k8s-master]
+
+TASK [Installing Helm] *********************************************************************************
+changed: [k8s-master]
+
+TASK [Installing Helm diff plugin] *********************************************************************
+changed: [k8s-master]
+
+PLAY [Install MetalLB] *********************************************************************************
+
+TASK [Installing MetalLB] ******************************************************************************
+changed: [k8s-master]
+
+TASK [Creating MetalLB IP Address pool] ****************************************************************
+changed: [k8s-master]
+
+TASK [Creating MetaLB L2Advertisement] *****************************************************************
+changed: [k8s-master]
+
+PLAY [Install Traefik Ingress Controller] **************************************************************
+
+TASK [Creating traefik namespace] **********************************************************************
+changed: [k8s-master]
+
+TASK [Creating TLS certficate default secret] **********************************************************
+changed: [k8s-master]
+
+TASK [Adding Helm repo for Traefik] ********************************************************************
+changed: [k8s-master]
+
+TASK [Installing Traefik via Helm] *********************************************************************
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The 'status.values' return value is deprecated and will be removed in version 8.0.0. Use 'status.release_values' instead. This feature will be removed from collection 'kubernetes.core' version 8.0.0.
+changed: [k8s-master]
+
+PLAY [Cluster test] ************************************************************************************
+
+TASK [Creating a whoami deployment] ********************************************************************
+changed: [k8s-master]
+
+TASK [Creating a whoami service] ***********************************************************************
+changed: [k8s-master]
+
+TASK [Creating a whoami ingress] ***********************************************************************
+changed: [k8s-master]
+
+TASK [Retrieving load balancer IP for Traefik] *********************************************************
+ok: [k8s-master]
+
+TASK [Saving IP as a fact] *****************************************************************************
+ok: [k8s-master]
+
+TASK [Displaying load balancer IP] *********************************************************************
+ok: [k8s-master] =>
+    msg: Traefik load balancer IP is 192.168.56.200
+
+TASK [Retrieving wildcard TLS certificate] *************************************************************
+FAILED - RETRYING: [k8s-master]: Retrieving wildcard TLS certificate (4 retries left).
+FAILED - RETRYING: [k8s-master]: Retrieving wildcard TLS certificate (3 retries left).
+ok: [k8s-master]
+
+TASK [Displaying wildcard TLS certificate] *************************************************************
+ok: [k8s-master] =>
+    msg: |-
+        subject=CN=*.example.com
+        issuer=CN=*.example.com
+        X509v3 Subject Alternative Name:
+            DNS:*.example.com, DNS:example.com
+
+TASK [Retrieving whoami page] **************************************************************************
+changed: [k8s-master]
+
+TASK [Displaying whoami page] **************************************************************************
+ok: [k8s-master] =>
+    msg: |-
+        Hostname: whoami-8f4cfb89f-9ht4k
+        IP: 127.0.0.1
+        IP: 10.244.2.3
+        RemoteAddr: 10.244.1.2:45054
+        GET / HTTP/1.1
+        Host: whoami.example.com
+        User-Agent: curl/8.18.0
+        Accept: */*
+        Accept-Encoding: gzip
+        X-Forwarded-For: 10.244.0.0
+        X-Forwarded-Host: whoami.example.com
+        X-Forwarded-Port: 443
+        X-Forwarded-Proto: https
+        X-Forwarded-Server: traefik-769fd894-dmdqs
+        X-Real-Ip: 10.244.0.0
+
+TASK [Checking redirect to HTTPS] **********************************************************************
+ok: [k8s-master]
+
+TASK [Displaying redirect check] ***********************************************************************
+ok: [k8s-master] =>
+    msg: |-
+        HTTP/1.1 308 Permanent Redirect
+        Location: https://whoami.example.com/
+        Date: Thu, 31 Dec 2026 17:22:29 GMT
+        Content-Length: 18
+
+TASK [Deleting whoami deployment] **********************************************************************
+changed: [k8s-master]
+
+TASK [Deleting whoami service] *************************************************************************
+changed: [k8s-master]
+
+TASK [Deleting whoami ingress] *************************************************************************
+changed: [k8s-master]
+
+PLAY RECAP *********************************************************************************************
+k8s-master                 : ok=72   changed=48   unreachable=0    failed=0    skipped=2    rescued=0    ignored=0
+k8s-node-1                 : ok=36   changed=23   unreachable=0    failed=0    skipped=2    rescued=0    ignored=0
+k8s-node-2                 : ok=33   changed=23   unreachable=0    failed=0    skipped=2    rescued=0    ignored=0
+
 ```
 
 </details>
