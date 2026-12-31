@@ -543,5 +543,73 @@
             ipAddressPools:
               - lab-pool
 
+- name: Install Traefik Ingress Controller
+  hosts: master
+  gather_facts: false
+  become: false
+  tags: traefik
+  tasks:
+    - name: Creating traefik namespace
+      kubernetes.core.k8s:
+        name: traefik
+        api_version: v1
+        kind: Namespace
+        state: present
+
+    - name: Creating TLS certficate default secret
+      kubernetes.core.k8s:
+        name: wildcard-domain-tls
+        state: present
+        definition:
+          apiVersion: v1
+          kind: secret
+          metadata:
+            name: wildcard-domain-tls
+            namespace: traefik
+          type: kubernetes.io/tls
+          data:
+            tls.crt: "{{ lookup('file', 'example.com.crt') | b64encode }}"
+            tls.key: "{{ lookup('file', 'example.com.key') | b64encode }}"
+
+    - name: Adding Helm repo for Traefik
+      kubernetes.core.helm_repository:
+        name: traefik
+        repo_url: https://traefik.github.io/charts
+
+    - name: Installing Traefik via Helm
+      kubernetes.core.helm:
+        name: traefik
+        chart_ref: traefik/traefik
+        release_namespace: traefik
+        chart_version: '43.4.0'
+        values:
+          # Serve the wildcard cert by default
+          tlsStore:
+            default:              # must be named "default"
+              defaultCertificate:
+                secretName: wildcard-domain-tls
+
+          # Redirect all HTTP to HTTPS
+          ports:
+            web:
+              http:
+                redirections:
+                  entryPoint:
+                    to: websecure
+                    scheme: https
+                    permanent: true
+
+          # MetalLB assigns the external IP
+          service:
+            spec:
+              type: LoadBalancer
+            # Optional: pin an IP from your MetalLB pool so DNS stays stable
+            # annotations:
+            #   metallb.io/loadBalancerIPs: "<IP from your pool>"
+
+          ingressClass:
+            enabled: true
+            isDefaultClass: true
+
 ...
 # vim: ft=ansible:syntax=yaml.ansible:number:nowrap nospell
