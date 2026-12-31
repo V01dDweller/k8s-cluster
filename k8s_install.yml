@@ -751,19 +751,19 @@
       ansible.builtin.debug:
         msg: '{{ redirect_check.stdout }}'
 
-    - name: Deleting up whoami deployment
+    - name: Deleting whoami deployment
       kubernetes.core.k8s:
         name: whoami
         state: absent
         definition: '{{ whoami_deployment | to_nice_yaml(indent=10) }}'
 
-    - name: Deleting up whoami service
+    - name: Deleting whoami service
       kubernetes.core.k8s:
         name: whoami
         state: absent
         definition: '{{ whoami_service | to_nice_yaml(indent=10) }}'
 
-    - name: Deleting up whoami ingress
+    - name: Deleting whoami ingress
       kubernetes.core.k8s:
         name: whoami
         state: absent
