@@ -15,6 +15,16 @@ A Vagrantfile is provided to automate creating the virtual machines, and an Ansi
 
 Based on [Kubernetes Official Documentation](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
 
+## Contents
+
+* [To Do](#to-do)
+* [Files](#files)
+* [References](#references)
+* [Requirements](#requirements)
+* [Usage](#usage)
+
+________________________________________________________________________
+
 ## To Do
 
 * Switch from Flannel to Calico CNI plugin
