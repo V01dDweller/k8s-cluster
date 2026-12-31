@@ -615,5 +615,157 @@
             enabled: true
             isDefaultClass: true
 
+
+- name: Cluster test
+  hosts: k8s-master
+  gather_facts: false
+  become: false
+  tags: test
+  vars:
+    whoami_deployment:
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: whoami
+        namespace: default
+      spec:
+        replicas: 1
+        selector:
+          matchLabels: { app: whoami }
+        template:
+          metadata:
+            labels: { app: whoami }
+          spec:
+            containers:
+              - name: whoami
+                image: traefik/whoami
+                ports:
+                  - containerPort: 80
+
+    whoami_service:
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: whoami
+        namespace: default
+      spec:
+        selector: { app: whoami }
+        ports:
+          - port: 80
+
+    whoami_ingress:
+      apiVersion: networking.k8s.io/v1
+      kind: Ingress
+      metadata:
+        name: whoami
+        namespace: default
+      spec:
+        ingressClassName: traefik
+        rules:
+          - host: whoami.example.com
+            http:
+              paths:
+                - path: /
+                  pathType: Prefix
+                  backend:
+                    service:
+                      name: whoami
+                      port:
+                        number: 80
+
+  tasks:
+    - name: Creating a whoami deployment
+      kubernetes.core.k8s:
+        name: whoami
+        state: present
+        definition: '{{ whoami_deployment | to_nice_yaml(indent=10) }}'
+
+    - name: Creating a whoami service
+      kubernetes.core.k8s:
+        name: whoami
+        state: present
+        definition: '{{ whoami_service | to_nice_yaml(indent=10) }}'
+
+    - name: Creating a whoami ingress
+      kubernetes.core.k8s:
+        name: whoami
+        state: present
+        definition: '{{ whoami_ingress | to_nice_yaml(indent=10) }}'
+
+    - name: Retrieving load balancer IP for Traefik
+      kubernetes.core.k8s_info:
+        kind: Service
+        namespace: traefik
+        name: traefik
+      changed_when: false
+      register: traefik_service
+
+    - name: Saving IP as a fact
+      ansible.builtin.set_fact:
+        traefik_ip: "{{ traefik_service.resources[0].status.loadBalancer.ingress[0].ip }}"
+
+    - name: Displaying load balancer IP
+      ansible.builtin.debug:
+        msg: Traefik load balancer IP is {{ traefik_ip }}
+
+    - name: Retrieving wildcard TLS certificate
+      ansible.builtin.shell: |
+        set -Eeuxo pipefail
+        openssl s_client -connect {{ traefik_ip }}:443 -servername whoami.example.com </dev/null 2>/dev/null \
+        | openssl x509 -noout -subject -issuer -ext subjectAltName
+      args:
+        executable: /bin/bash
+      register: tls_certificate
+      changed_when: false
+
+    - name: Displaying wildcard TLS certificate
+      ansible.builtin.debug:
+        msg: '{{ tls_certificate.stdout }}'
+
+    - name: Retrieving whoami page
+      ansible.builtin.shell: |
+        set -Eeuxo pipefail
+        curl --resolve whoami.example.com:443:{{ traefik_ip }} https://whoami.example.com
+      register: whoami_page
+      until: 
+        - "'404 page not found' not in (whoami_page.stdout)"
+      retries: 30
+      delay: 5
+
+    - name: Displaying whoami page
+      ansible.builtin.debug:
+        msg: '{{ whoami_page.stdout }}'
+
+    - name: Checking redirect to HTTPS
+      ansible.builtin.shell: |
+        set -Eeuxo pipefail
+        curl --resolve whoami.example.com:80:{{ traefik_ip }} -I http://whoami.example.com
+      args:
+        executable: /bin/bash
+      register: redirect_check
+      changed_when: false
+
+    - name: Displaying redirect check
+      ansible.builtin.debug:
+        msg: '{{ redirect_check.stdout }}'
+
+    - name: Deleting up whoami deployment
+      kubernetes.core.k8s:
+        name: whoami
+        state: absent
+        definition: '{{ whoami_deployment | to_nice_yaml(indent=10) }}'
+
+    - name: Deleting up whoami service
+      kubernetes.core.k8s:
+        name: whoami
+        state: absent
+        definition: '{{ whoami_service | to_nice_yaml(indent=10) }}'
+
+    - name: Deleting up whoami ingress
+      kubernetes.core.k8s:
+        name: whoami
+        state: absent
+        definition: '{{ whoami_ingress | to_nice_yaml(indent=10) }}'
+
 ...
 # vim: ft=ansible:syntax=yaml.ansible:number:nowrap nospell
