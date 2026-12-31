@@ -514,6 +514,8 @@
       kubernetes.core.k8s:
         src: https://raw.githubusercontent.com/metallb/metallb/v0.16.2/config/manifests/metallb-native.yaml
         state: present
+        wait: true
+        wait_timeout: 300
 
     - name: Creating MetalLB IP Address pool
       kubernetes.core.k8s:
