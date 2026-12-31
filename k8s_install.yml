@@ -717,6 +717,8 @@
         executable: /bin/bash
       register: tls_certificate
       changed_when: false
+      retries: 5
+      delay: 5
 
     - name: Displaying wildcard TLS certificate
       ansible.builtin.debug:
