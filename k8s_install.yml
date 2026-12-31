@@ -28,6 +28,30 @@
         owner: root
         group: root
 
+- name: Trust example.com TLS certificate
+  hosts: all
+  gather_facts: true
+  become: true
+  tags: tls
+  tasks:
+    - name: Installing ca-certificates package
+      ansible.builtin.package:
+        name: ca-certificates
+        state: present
+
+    - name: Copying example.com.crt to /usr/local/share/ca-certificates/
+      ansible.builtin.copy:
+        src: example.com.crt
+        dest: /usr/local/share/ca-certificates/example.com.crt
+        owner: root
+        group: root
+        mode: '0644'
+      notify: Update CA certificates
+
+  handlers:
+    - name: Update CA certificates
+      ansible.builtin.command: update-ca-certificates
+
 - name: Installing Containerd, Docker and Kubernetes tools
   hosts: all
   become: true
