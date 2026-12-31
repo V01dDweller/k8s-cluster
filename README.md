@@ -13,38 +13,6 @@ A Vagrantfile is provided to automate creating the virtual machines with Vagrant
 
 Based on [Kubernetes Official Documentation](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
 
-### Issues
-
-- The `ubuntu/jammy64` box is not available for Parallels on Arm64 Macs. Switch to `bento/ubuntu-26.04` and test.
-
-- 2024-06-01: There are some `CrashLoopBackOff` errors for cilium and kube-proxy pods that need investigation. The issue may be network related.  This might have something to do with the networking in the virtual machines as they are mutli-homed, and the enp0s3 interface has the same IP address and MAC address on each virtual machine, likely because they were cloned from the same base box. The `Vagrantfile` adds a second network interface that does not have this issue, and that is the interface used by the playbook, and the one configure for cluster traffic.
-
-<details>
-<summary>Sample output:</summary>
-
-```txt
-bash-5.1$ kubectl get pods -A
-
-NAMESPACE     NAME                                 READY   STATUS             RESTARTS         AGE
-kube-system   cilium-n58ss                         0/1     CrashLoopBackOff   40 (4m50s ago)   3h37m
-kube-system   cilium-operator-6df6cdb59b-slvfm     1/1     Running            0                3h37m
-kube-system   cilium-w6qz8                         1/1     Running            0                3h37m
-kube-system   cilium-wpkc2                         0/1     CrashLoopBackOff   44 (4m23s ago)   3h37m
-kube-system   coredns-7db6d8ff4d-2cnk8             1/1     Running            0                3h37m
-kube-system   coredns-7db6d8ff4d-nhwn2             1/1     Running            0                3h37m
-kube-system   etcd-k8s-master                      1/1     Running            0                3h38m
-kube-system   kube-apiserver-k8s-master            1/1     Running            0                3h38m
-kube-system   kube-controller-manager-k8s-master   1/1     Running            0                3h38m
-kube-system   kube-proxy-4m7vh                     1/1     Running            0                3h37m
-kube-system   kube-proxy-dnjc4                     0/1     CrashLoopBackOff   38 (4m53s ago)   3h37m
-kube-system   kube-proxy-r4tqh                     0/1     CrashLoopBackOff   39 (4m59s ago)   3h37m
-kube-system   kube-scheduler-k8s-master            1/1     Running            0                3h38m
-```
-</details>
-
-- An ingress controller is still needed
-- Currently untested on MacOS with Parallels and Linux with VirtuLaBox
-
 ### Files
 
 ```txt
