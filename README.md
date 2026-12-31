@@ -15,6 +15,16 @@ A Vagrantfile is provided to automate creating the virtual machines, and an Ansi
 
 Based on [Kubernetes Official Documentation](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
 
+## To Do
+
+* Switch from Flannel to Calico CNI plugin
+* Break up the long plays into roles
+* Move hard-coded versions to `group_vars/all.yml`
+* Move SSL certificates to `group_vars/all.yml`
+* Replace the hard-coded `example.com` domain with a variable in `group_vars/all.yml`
+* Improve idempotents (especially with disabling swap)
+* Iterate towards production readiness (e.g. add monitoring, logging, security, etc.)
+
 ### Files
 
 ```
