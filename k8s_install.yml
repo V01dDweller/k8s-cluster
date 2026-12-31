@@ -198,6 +198,12 @@
     k8s_version: "v1.37"
   tags: master
   tasks:
+    - name: Installing Python Kubernetes client
+      ansible.builtin.package:
+        name: python3-kubernetes
+        state: present
+      when: ansible_facts['distribution'] == 'Ubuntu'
+
     - name: Creating /etc/default/kubelet
       ansible.builtin.copy:
         content: |
