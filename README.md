@@ -15,18 +15,29 @@ Based on [Kubernetes Official Documentation](https://kubernetes.io/docs/setup/pr
 
 ### Files
 
-```txt
-.
-├── README.md               # You are here
+```
+├── .gitignore
+├── README.md                # You are here
 ├── Vagrantfile
 ├── ansible.cfg
-├── bootstrap.sh
+├── bootstrap.sh             # Bootstrap script for Vagrant
+├── files
+│   ├── example.com.crt
+│   └── example.com.key
 ├── hosts
-│   └── vagrant
+│   ├── adhoc
+│   │   ├── group_vars
+│   │   │   └── all.yml
+│   │   └── hosts
+│   ├── parallels            # Ansible inventory for Parallels provider
+│   │   ├── group_vars
+│   │   │   └── all.yml
+│   │   └── hosts
+│   └── virtualbox           # Ansible inventory for VirtualBox provider
 │       ├── group_vars
 │       │   └── all.yml
 │       └── hosts
-├── k8s_install.yml
+├── k8s_install.yml          # Ansible playbook to create Kubernetes cluster
 ├── roles
 │   ├── containerd_install
 │   │   ├── README.md
@@ -58,8 +69,10 @@ Based on [Kubernetes Official Documentation](https://kubernetes.io/docs/setup/pr
 │       │   └── main.yml
 │       └── tasks
 │           ├── main.yml
-│           └── ubuntu22.yml
-└── vagrant_update.sh
+│           ├── ubuntu22.yml
+│           ├── ubuntu24.yml
+│           └── ubuntu26.yml
+└── vagrant_update.sh        # Script to copy .vagrant dir from Windows to WSL2 instance
 ```
 
 ### References
