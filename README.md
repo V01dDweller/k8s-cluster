@@ -11,7 +11,7 @@ This project was created to learn more about Kubernetes. Follow the instructions
 1. Install the MetalLB load balancer
 1. Install the Traefik ingress controller
 
-A Vagrantfile is provided to automate creating the virtual machines with Vagrant, and an Ansible playbook is provided to do everything else.
+A Vagrantfile is provided to automate creating the virtual machines, and an Ansible playbook is provided to do everything else.
 
 Based on [Kubernetes Official Documentation](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
 
