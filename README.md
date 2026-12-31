@@ -5,9 +5,11 @@ This project was created to learn more about Kubernetes. Follow the instructions
 1. Create 3x Ubuntu 26.04 (Jammy) virtual machines
 1. Install `kubeadmin` on the host
 1. Install `containerd` on each node
-1. Configure one virtual machine as the master
-1. Install a CNI plugin (Cilium)
-1. Configure the remaining two virtual machines as worker nodes
+1. Configure one virtual machine as the control plane
+1. Configure the remaining two virtual machines as workers
+1. Install a CNI plugin (Flannel)
+1. Install the MetalLB load balancer
+1. Install the Traefik ingress controller
 
 A Vagrantfile is provided to automate creating the virtual machines with Vagrant, and an Ansible playbook is provided to do everything else.
 
