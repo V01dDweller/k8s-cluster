@@ -727,7 +727,7 @@
         set -Eeuxo pipefail
         curl --resolve whoami.example.com:443:{{ traefik_ip }} https://whoami.example.com
       register: whoami_page
-      until: 
+      until:
         - "'404 page not found' not in (whoami_page.stdout)"
       retries: 30
       delay: 5
