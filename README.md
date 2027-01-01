@@ -27,7 +27,6 @@ ________________________________________________________________________
 
 ## To Do
 
-* Fix `vagrant up` fail with VirtualBox
 * Switch from Flannel to Calico CNI plugin
 * Break up the long plays into roles
 * Move hard-coded versions to `group_vars/all.yml`
