@@ -97,7 +97,7 @@ ________________________________________________________________________
 │           ├── ubuntu22.yml
 │           ├── ubuntu24.yml
 │           └── ubuntu26.yml
-└── vagrant_update.sh        # Script to copy .vagrant dir from Windows to WSL2 instance
+└── vagrant_update.sh        # Script to copy .vagrant dir to WSL2 instance
 ```
 
 ## References
