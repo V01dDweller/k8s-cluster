@@ -3,7 +3,7 @@
 This project was created to learn more about Kubernetes. Follow the instructions below to:
 
 1. Create 3x Ubuntu 26.04 (Jammy) virtual machines
-1. Install `kubeadmin` on the host
+1. ~~Install `kubeadmin` on the host~~ (commented for now)
 1. Install `containerd` on each node
 1. Configure one virtual machine as the control plane
 1. Configure the remaining two virtual machines as workers
