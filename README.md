@@ -10,6 +10,7 @@ This project was created to learn more about Kubernetes. Follow the instructions
 1. Install a CNI plugin (Flannel)
 1. Install the MetalLB load balancer
 1. Install the Traefik ingress controller
+1. Create a test deployment with service and  ingress
 
 A Vagrantfile is provided to automate creating the virtual machines, and an Ansible playbook is provided to do everything else.
 
