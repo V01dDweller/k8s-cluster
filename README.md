@@ -123,7 +123,7 @@ ________________________________________________________________________
 
 #### Windows
 
-It's clunky, but Windows users must clone the project twice. Once in a PowerShell, and again in a WSL2 instance. PowerShell must be used to run `vagrant` commands since Vagrant will not work in WSL2. Ansible does not support Windows and must be run in a WSL2 instance.
+Vagrant and Ansible with Windows and WSL [is a hassle](https://developer.hashicorp.com/vagrant/docs/other/wsl). A simpler workaround is to clone the project **twice**. First in a PowerShell, then once more in a WSL2 instance. PowerShell should be used to run any `vagrant` commands including `vagrant up` and `vagrant destroy`. Meanwhile, since Ansible lacks Windows support, the `k8s_install.yml` playbook must be run in a WSL2 instance.
 
 1. In a PowerShell, clone this project to the Desktop or the directory of your choice, e.g.:
 
