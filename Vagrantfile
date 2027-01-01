@@ -19,6 +19,27 @@ module RetrySSHBrokenPipe
 end
 VagrantPlugins::CommunicatorSSH::Communicator.prepend(RetrySSHBrokenPipe)
 
+# Workaround: on macOS with VirtualBox 7+, Vagrant 2.4.9 creates the host-only
+# network for static IPs with the range x.x.x.0 - x.x.x.0. macOS can't start a
+# network with that range, so "Booting VM..." hangs for 60 seconds and fails.
+# Use .1 (the host) to .8 instead, which keeps DHCP clear of the VMs' static IPs
+# (.9 and up). Networks that already exist are reused as they are, so a broken
+# one has to be fixed or removed with "VBoxManage hostonlynet".
+module ValidHostOnlyRange
+  def create_host_only_network(options)
+    if use_host_only_nets? && options[:type] != :dhcp
+      network = IPAddr.new(options[:adapter_ip]).mask(options[:netmask] || "255.255.255.0")
+      options = options.merge(
+        type: :dhcp,
+        dhcp_lower: (network | 1).to_s,
+        dhcp_upper: (network | 8).to_s
+      )
+    end
+    super(options)
+  end
+end
+VagrantPlugins::ProviderVirtualBox::Driver::Version_7_0.prepend(ValidHostOnlyRange)
+
 Vagrant.configure("2") do |config|
   config.vm.define "control" do |subconfig|
     subconfig.vm.box = BOX_IMAGE
